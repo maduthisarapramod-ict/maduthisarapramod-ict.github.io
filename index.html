@@ -1,243 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OMI Royal – Authentic Sri Lankan Trump Card Game</title>
-  <meta name="description" content="Play OMI Royal online with friends or challenge smart AI bots. Learn official Sri Lankan Omi card game rules, scoring, and Kapothi strategies.">
-  <meta name="author" content="Pramod Maduthisara">
-  
-  <!-- Google AdSense Verification & Auto Ads Script -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5437407907797124" crossorigin="anonymous"></script>
-
-  <style>
-    :root {
-      --bg-dark: #07281a;
-      --bg-card: #0d3d28;
-      --gold: #ffc83d;
-      --orange: #ff8a00;
-      --text-light: #f3f7f4;
-      --text-muted: #c2d6cb;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-light);
-      line-height: 1.65;
-    }
-    header {
-      background: radial-gradient(circle at top, #1b7a46, #07281a 80%);
-      text-align: center;
-      padding: 60px 20px 50px;
-      border-bottom: 2px solid rgba(255, 200, 61, 0.25);
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(255, 200, 61, 0.15);
-      color: var(--gold);
-      padding: 5px 14px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      margin-bottom: 14px;
-      border: 1px solid rgba(255, 200, 61, 0.4);
-    }
-    h1 {
-      font-size: 3rem;
-      color: var(--gold);
-      text-shadow: 0 4px 12px rgba(0,0,0,0.5);
-      margin-bottom: 12px;
-    }
-    .subtitle {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      max-width: 620px;
-      margin: 0 auto 30px;
-    }
-    .play-btn {
-      display: inline-block;
-      background: linear-gradient(180deg, #ffd23d, #ff8a00);
-      color: #4a2000;
-      font-size: 1.3rem;
-      font-weight: 800;
-      text-decoration: none;
-      padding: 16px 42px;
-      border-radius: 50px;
-      box-shadow: 0 6px 0 #9e4b00, 0 12px 24px rgba(0,0,0,0.4);
-      transition: transform 0.15s ease;
-    }
-    .play-btn:hover { transform: translateY(-2px); }
-    nav {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      padding: 14px;
-      background: rgba(0,0,0,0.3);
-      flex-wrap: wrap;
-    }
-    nav a {
-      color: var(--gold);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    nav a:hover { text-decoration: underline; }
-    main {
-      max-width: 860px;
-      margin: 40px auto;
-      padding: 0 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
-    section {
-      background: var(--bg-card);
-      border: 1px solid rgba(255, 200, 61, 0.2);
-      border-radius: 16px;
-      padding: 28px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-    }
-    h2 {
-      color: var(--gold);
-      font-size: 1.55rem;
-      margin-bottom: 14px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      padding-bottom: 8px;
-    }
-    h3 {
-      color: #fff;
-      font-size: 1.15rem;
-      margin: 18px 0 8px;
-    }
-    p { margin-bottom: 14px; color: var(--text-muted); }
-    ul, ol { margin-left: 22px; margin-bottom: 14px; color: var(--text-muted); }
-    li { margin-bottom: 8px; }
-    strong { color: #fff; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 14px;
-    }
-    .feature-box {
-      background: rgba(0,0,0,0.22);
-      padding: 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-    .feature-box h4 { color: var(--gold); margin-bottom: 6px; }
-    footer {
-      text-align: center;
-      padding: 30px 20px;
-      background: rgba(0,0,0,0.4);
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-top: 50px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Pramod Maduthisara">
+<meta name="description" content="OMI Royal – Play Sri Lanka's favorite 4-player trick-taking card game online for free. Solo AI mode and private multiplayer rooms in English, Sinhala, and Tamil.">
+<title>OMI Royal – Authentic Sri Lankan Card Game Portal</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5437407907797124"
+     crossorigin="anonymous"></script>
+<style>
+:root{--gold:#ffc83d;--bg:#07281a;--card:#0c3b27;--text:#eef7f1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at top,#14613d,#062115);color:var(--text);line-height:1.7;min-height:100vh}
+header{background:rgba(4,22,14,.85);border-bottom:2px solid rgba(255,200,80,.35);padding:16px 20px;position:sticky;top:0;z-index:10;backdrop-filter:blur(6px)}
+.nav{max-width:920px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:22px;font-weight:800;color:var(--gold);text-decoration:none;letter-spacing:.03em}
+.links{display:flex;flex-wrap:wrap;gap:16px}
+.links a{color:#fff;text-decoration:none;font-size:14.5px;font-weight:600;opacity:.9}
+.links a:hover{color:var(--gold)}
+.hero{max-width:920px;margin:28px auto 0;padding:0 16px}
+.hero-box{background:linear-gradient(135deg,rgba(15,75,47,.92),rgba(6,34,21,.95));border:2px solid rgba(255,200,80,.45);border-radius:24px;padding:34px 24px;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.hero-box h1{font-size:clamp(28px,5vw,42px);color:var(--gold);margin-bottom:10px;line-height:1.2}
+.hero-box p{max-width:680px;margin:0 auto 22px;font-size:16.5px;opacity:.95}
+.play-btn{display:inline-block;background:linear-gradient(#ffd23d,#ff8a00);color:#4a2000;font-size:20px;font-weight:800;text-decoration:none;padding:14px 38px;border-radius:40px;box-shadow:0 6px 0 #9e4d00,0 10px 24px rgba(255,165,0,.35);transition:transform .15s}
+.play-btn:hover{transform:translateY(-2px)}
+main{max-width:920px;margin:24px auto;padding:0 16px;display:grid;gap:20px}
+section.card{background:rgba(5,30,20,.88);border:1.5px solid rgba(255,200,80,.28);border-radius:20px;padding:24px}
+h2{color:var(--gold);font-size:22px;margin-bottom:10px}
+p{margin-bottom:12px}
+ul,ol{margin-left:22px;margin-bottom:12px}
+li{margin-bottom:7px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:10px}
+.feat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px}
+.feat b{color:var(--gold);display:block;margin-bottom:4px;font-size:16px}
+footer{max-width:920px;margin:30px auto 0;padding:20px 16px 36px;border-top:1px solid rgba(255,255,255,.15);text-align:center;font-size:13.5px;opacity:.88}
+.f-links{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-bottom:10px}
+.f-links a{color:var(--gold);text-decoration:none;font-weight:600}
+</style>
 </head>
 <body>
 
-  <nav>
-    <a href="#about">About OMI Royal</a>
-    <a href="#rules">Official Rules</a>
-    <a href="#strategy">Tips & Strategy</a>
-    <a href="#privacy">Privacy Policy</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html">👑 OMI ROYAL</a>
+    <nav class="links">
+      <a href="https://maduthisarapramod-ict.github.io/Omi/">Play Game</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
 
-  <header>
-    <div class="badge">♠ ♥ SRI LANKA'S FAVORITE CARD GAME ♦ ♣</div>
-    <h1>OMI ROYAL</h1>
-    <p class="subtitle">Experience the classic 4-player Sri Lankan trick-taking card game right in your browser or Android device. Play solo against intelligent AI bots or create a private room to play live with friends.</p>
-    <a href="https://maduthisarapramod-ict.github.io/Omi/" class="play-btn">▶ PLAY OMI ROYAL NOW</a>
-  </header>
+<div class="hero">
+  <div class="hero-box">
+    <h1>OMI Royal – Sri Lanka’s Classic Card Game</h1>
+    <p>Experience fast-paced 4-player partnership Omi right in your browser or mobile device. Challenge smart AI bots offline or create a 6-digit private room to play live with friends in English, Sinhala, and Tamil.</p>
+    <a class="play-btn" href="https://maduthisarapramod-ict.github.io/Omi/">▶ PLAY OMI ROYAL NOW</a>
+  </div>
+</div>
 
-  <main>
-    <section id="about">
-      <h2>About OMI Royal</h2>
-      <p><strong>OMI Royal</strong> is a modern digital adaptation of <em>Omi</em> (ඕමි), the beloved traditional partnership card game played across Sri Lanka during family gatherings, festivals, and friendly meetups. Designed for fast, smooth gameplay on both mobile devices and desktop browsers, OMI Royal brings authentic table rules, trilingual support (English, Sinhala, and Tamil), and real-time multiplayer rooms together in one place.</p>
-      
-      <div class="grid">
-        <div class="feature-box">
-          <h4>👥 Online Multiplayer</h4>
-          <p>Create a 6-digit room code in seconds, invite friends via link, manage teams, and use live in-game chat and reactions.</p>
-        </div>
-        <div class="feature-box">
-          <h4>🤖 Smart AI Partners</h4>
-          <p>Practice anytime offline or online against tactical AI bots that understand trump control, suit following, and partner signals.</p>
-        </div>
-        <div class="feature-box">
-          <h4>🌐 Trilingual Interface</h4>
-          <p>Switch seamlessly between English, Sinhala (සිංහල), and Tamil (தமிழ்) at any time during gameplay.</p>
-        </div>
-      </div>
-    </section>
+<main>
+  <section class="card">
+    <h2>What is OMI?</h2>
+    <p><strong>OMI</strong> (also spelled <em>Omiya</em>) is the most popular traditional trick-taking card game in Sri Lanka. Played during family gatherings, festive holidays, and friendly tournaments, Omi combines memory, card counting, and silent teamwork between partners seated across the table.</p>
+    <div class="grid">
+      <div class="feat"><b>🤖 Smart Offline AI Mode</b>Practice your bidding and trump control anytime against intelligent computer partners and opponents without needing an internet connection.</div>
+      <div class="feat"><b>👥 Private Friends Rooms</b>Generate a 6-digit room code in one tap, share the link on WhatsApp, swap teams in the lobby, and chat live during matches.</div>
+      <div class="feat"><b>🌐 Trilingual Interface</b>Switch seamlessly between English, Sinhala (සිංහල), and Tamil (தமிழ்) at any point during gameplay.</div>
+    </div>
+  </section>
 
-    <section id="rules">
-      <h2>How to Play & Official OMI Rules</h2>
-      <p>Omi is played by <strong>4 players divided into 2 fixed partnerships</strong>. Players sitting opposite each other (Seat 1 & Seat 3 vs. Seat 2 & Seat 4) play as a team.</p>
+  <section class="card">
+    <h2>Complete Rules & How to Play OMI</h2>
+    <ol>
+      <li><strong>Players & Partnerships:</strong> Four players sit in two fixed teams of two. You and the player directly opposite you (Seat 1 & Seat 3, or Seat 2 & Seat 4) are partners.</li>
+      <li><strong>The 32-Card Deck:</strong> Omi uses a stripped 32-card deck containing <strong>7, 8, 9, 10, Jack (J), Queen (Q), King (K), and Ace (A)</strong> in Spades (♠), Hearts (♥), Diamonds (♦), and Clubs (♣). Cards from 2 to 6 are removed.</li>
+      <li><strong>Dealing & Choosing the Omi (Trump Suit):</strong> Each player receives an initial hand of 4 cards. The player to the right of the dealer inspects their 4 cards and selects one of the four suits as the <strong>Omi (trump suit)</strong> for that hand. Once chosen, the remaining 4 cards are dealt to each player so everyone holds 8 cards.</li>
+      <li><strong>Playing Tricks:</strong> The player who selected the trump suit leads the first card. Moving clockwise, each player must follow the led suit if they hold a card of that suit. If a player cannot follow suit, they may play any card—including a trump card.</li>
+      <li><strong>Winning a Trick:</strong> If one or more trump cards are played, the highest trump card wins the trick. Otherwise, the highest card of the suit that was led wins. The winner of each trick leads the next one.</li>
+      <li><strong>Scoring & Kapothi:</strong> Out of 8 tricks in a hand, the team that captures <strong>5 or more tricks</strong> scores <strong>1 point</strong>. If one team captures all 8 tricks, it is a <strong>Kapothi</strong> worth <strong>2 points</strong>. If both teams win 4 tricks each (4–4 tie), zero points are awarded immediately, and a <strong>+1 bonus point</strong> carries over to the winner of the next hand. The first team to reach <strong>10 points</strong> wins the match.</li>
+    </ol>
+  </section>
 
-      <h3>1. The Deck & Card Ranking</h3>
-      <p>OMI Royal uses a standard <strong>32-card piquet deck</strong> consisting of ranks from 7 up to Ace in all four suits (Spades ♠, Hearts ♥, Diamonds ♦, Clubs ♣). From highest to lowest, the card values are:</p>
-      <p><strong>Ace (Highest) &gt; King &gt; Queen &gt; Jack &gt; 10 &gt; 9 &gt; 8 &gt; 7 (Lowest)</strong></p>
+  <section class="card">
+    <h2>Pro Strategy Tips for Beginners</h2>
+    <ul>
+      <li><strong>Count the Trumps:</strong> There are only 8 cards in the trump suit. Keep mental track of how many trumps have been played so you know when your remaining trumps are guaranteed winners.</li>
+      <li><strong>Protect Your Aces:</strong> Non-trump Aces are strongest on the first round of a suit before opponents run out of that suit and ruff with trumps.</li>
+      <li><strong>Support Your Partner:</strong> When your partner is already winning a trick with a high card, avoid wasting your own high cards—discard a low non-trump card instead.</li>
+    </ul>
+  </section>
+</main>
 
-      <h3>2. Dealing & Choosing the Trump Suit (Omi)</h3>
-      <ol>
-        <li>The dealer distributes <strong>4 cards</strong> to each player in the first round.</li>
-        <li>The player to the right of the dealer inspects their first 4 cards and selects the <strong>Omi (Trump Suit)</strong> for that hand.</li>
-        <li>Once the trump suit is declared, the remaining <strong>4 cards</strong> are dealt to every player so each holds 8 cards.</li>
-      </ol>
-
-      <h3>3. Trick-Taking & Following Suit</h3>
-      <ul>
-        <li>The player who chose the Omi leads the first trick by playing any card.</li>
-        <li>Other players <strong>must follow the led suit</strong> if they hold a card of that suit.</li>
-        <li>If a player has no cards of the led suit, they may play any card—including a trump card to cut and win the trick.</li>
-        <li>The highest trump card wins the trick; if no trumps are played, the highest card of the led suit wins. The winner leads the next trick.</li>
-      </ul>
-
-      <h3>4. Scoring & Kapothi</h3>
-      <ul>
-        <li><strong>Standard Win (5–7 Tricks):</strong> The team winning 5, 6, or 7 tricks earns <strong>1 point</strong> (plus any carried-over tie bonus).</li>
-        <li><strong>Kapothi (All 8 Tricks):</strong> Winning all 8 tricks in a single hand awards <strong>2 points</strong> immediately.</li>
-        <li><strong>4–4 Tie:</strong> If both teams win 4 tricks each, no points are awarded immediately; instead, <strong>+1 bonus point</strong> carries over to the winner of the next hand.</li>
-        <li><strong>Winning the Match:</strong> The first team to reach <strong>10 points</strong> wins the game.</li>
-      </ul>
-    </section>
-
-    <section id="strategy">
-      <h2>Winning Tips & Strategy</h2>
-      <ul>
-        <li><strong>Protect High Non-Trumps:</strong> Leading an Ace of a side suit early in the hand often secures a quick trick before opponents run out of that suit and cut with trumps.</li>
-        <li><strong>Count Trumps Carefully:</strong> There are only 8 cards in the trump suit. Keeping track of how many trumps have been played helps you decide when to pull opponents' remaining trumps.</li>
-        <li><strong>Support Your Partner:</strong> When your partner is already winning the trick with an Ace or high trump, discard your lowest-value card rather than wasting a high card.</li>
-      </ul>
-    </section>
-
-    <section id="privacy">
-      <h2>Privacy Policy</h2>
-      <p><strong>Effective Date:</strong> November 2026</p>
-      <p>OMI Royal respects your privacy. This web application does not require user registration or collect sensitive personal identification data.</p>
-      <ul>
-        <li><strong>Local Storage:</strong> Display names, language preferences, and temporary room session tokens are stored locally in your browser's storage to improve gameplay continuity.</li>
-        <li><strong>Multiplayer Relay:</strong> Real-time room messages and card moves are transmitted anonymously using temporary session IDs.</li>
-        <li><strong>Advertising (Google AdSense):</strong> We use Google AdSense to display advertisements. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Users may opt out of personalized advertising by visiting Google's <a href="https://myadcenter.google.com/" target="_blank" rel="noopener" style="color:var(--gold);">Ads Settings</a>.</li>
-      </ul>
-    </section>
-
-    <section id="contact">
-      <h2>Developer & Contact</h2>
-      <p><strong>OMI Royal</strong> is developed and maintained by <strong>Pramod Maduthisara</strong> (BICT, Uva Wellassa University, Sri Lanka).</p>
-      <p>For feedback, bug reports, or support regarding the web application or Android app, please reach out via our official GitHub repository at <a href="https://github.com/maduthisarapramod-ict/Omi" target="_blank" rel="noopener" style="color:var(--gold);">github.com/maduthisarapramod-ict/Omi</a>.</p>
-    </section>
-  </main>
-
-  <footer>
-    <p>&copy; 2026 OMI Royal · Developed by Pramod Maduthisara. All rights reserved.</p>
-  </footer>
+<footer>
+  <div class="f-links">
+    <a href="index.html">Home</a>
+    <a href="https://maduthisarapramod-ict.github.io/Omi/">Play OMI Royal</a>
+    <a href="about.html">About Us</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <p>Created by <strong>Pramod Maduthisara</strong> · BICT, Uva Wellassa University, Sri Lanka</p>
+</footer>
 
 </body>
 </html>
