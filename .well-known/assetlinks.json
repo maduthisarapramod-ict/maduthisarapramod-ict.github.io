@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.maduthisarapramod_ict.twa",
+      "sha256_cert_fingerprints": [
+      "A6:8B:A8:4C:15:A1:82:F7:AA:76:A3:DC:F3:49:B5:22:0D:F7:11:B4:C9:F4:62:27:EC:EE:4B:11:D3:BC:12:73"
+      ]
+    }
+  }
+]
