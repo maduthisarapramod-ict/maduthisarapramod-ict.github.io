@@ -5,7 +5,8 @@
       "namespace": "android_app",
       "package_name": "io.github.maduthisarapramod_ict.twa",
       "sha256_cert_fingerprints": [
-      "A6:8B:A8:4C:15:A1:82:F7:AA:76:A3:DC:F3:49:B5:22:0D:F7:11:B4:C9:F4:62:27:EC:EE:4B:11:D3:BC:12:73"
+        "A6:8B:A8:4C:15:A1:82:F7:AA:76:A3:DC:F3:49:B5:22:0D:F7:11:B4:C9:F4:62:27:EC:EE:4B:11:D3:BC:12:73",
+        "92:97:1E:1C:3E:6F:85:15:BE:7B:8E:CE:B9:37:B1:9C:60:FF:48:A7:DC:F3:F8:37:30:9D:04:88:6E:35:56:EB"
       ]
     }
   }
