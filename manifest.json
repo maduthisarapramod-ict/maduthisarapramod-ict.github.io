@@ -1,0 +1,23 @@
+{
+  "name": "OMI Royal",
+  "short_name": "OMI Royal",
+  "description": "Play OMI Royal online for free – the authentic Sri Lankan 4-player trick-taking card game.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#07281a",
+  "theme_color": "#0b3d24",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
