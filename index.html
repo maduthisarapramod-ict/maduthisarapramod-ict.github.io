@@ -10,17 +10,15 @@
 <meta name="supported-color-schemes" content="light">
 <meta name="darkreader-lock">
 <title>OMI Royal – The Sri Lankan Card Game</title>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5437407907797124"
-     crossorigin="anonymous"></script>
 <link rel="manifest" href="manifest.json">
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Lilita+One&family=Noto+Sans+Sinhala:wght@500;700&family=Noto+Sans+Tamil:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light only;--hw:clamp(50px,17vw,84px);--tw:clamp(46px,15vw,72px);--gold:#ffc83d;--felt:#14703b;--teamA:#4aa3ff;--teamB:#ff6b6b}
+:root{color-scheme:light only;--hw:clamp(50px,17vw,84px);--tw:clamp(46px,15vw,72px);--gold:#ffc83d;--felt:#14703b;--teamA:#4aa3ff;--teamB:#ff6b6b;--ad-h:54px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{font-family:Fredoka,"Noto Sans Sinhala","Noto Sans Tamil","Trebuchet MS",sans-serif;font-weight:500;color:#fff;background:radial-gradient(#0f5c30,#06251a);overflow:hidden}
-.scr{position:fixed;inset:0 auto 0 50%;width:min(100vw,640px);margin-left:calc(min(100vw,640px)/-2);display:none;flex-direction:column;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) 14px max(10px,env(safe-area-inset-bottom));overflow:auto;background:radial-gradient(ellipse at 50% 30%,#23a057,#0e5230 55%,#07281a);transition:left .25s cubic-bezier(.22,1,.36,1)}
+.scr{position:fixed;inset:0 auto var(--ad-h) 50%;width:min(100vw,640px);margin-left:calc(min(100vw,640px)/-2);display:none;flex-direction:column;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) 14px 12px;overflow:auto;background:radial-gradient(ellipse at 50% 30%,#23a057,#0e5230 55%,#07281a);transition:left .25s cubic-bezier(.22,1,.36,1)}
 .scr::before{content:"";position:fixed;inset:0;pointer-events:none;background:
  radial-gradient(circle at 15% 20%,rgba(255,255,255,.06) 0 2px,transparent 3px) 0 0/46px 46px,
  radial-gradient(circle at 70% 60%,rgba(255,215,100,.07) 0 2px,transparent 3px) 0 0/58px 58px}
@@ -48,7 +46,7 @@ html[lang=si] .o,html[lang=ta] .o{font-size:28px}
 .panel{width:100%;max-width:520px;background:rgba(5,30,20,.74);border:2px solid rgba(255,200,80,.35);border-radius:22px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px;backdrop-filter:blur(4px)}
 .bar{width:100%;display:flex;align-items:center;gap:10px;background:linear-gradient(#a8692f,#6e3f18);border-radius:16px;padding:8px 12px;box-shadow:0 4px 0 #3e220b;font-size:22px}
 .bar>span{flex:1}
-.credit{margin-top:auto;font-size:13px;opacity:.85;text-align:center;padding-top:8px;padding-bottom:24px}
+.credit{margin-top:auto;font-size:13px;opacity:.85;text-align:center;padding-top:8px;padding-bottom:12px}
 
 .pub-content{width:100%;max-width:520px;background:rgba(4,24,16,.84);border:1.5px solid rgba(255,200,80,.28);border-radius:20px;padding:18px 20px;margin-top:16px;text-align:left;line-height:1.6;font-size:14.5px;color:#eef7f1}
 .pub-content h1{font-family:"Lilita One",sans-serif;font-size:22px;color:var(--gold);margin-bottom:8px;font-weight:400;letter-spacing:.02em}
@@ -145,7 +143,7 @@ html[lang=si] .o,html[lang=ta] .o{font-size:28px}
 #tricks[data-sw="0"]{--sx:0px;--sy:44vh}#tricks[data-sw="1"]{--sx:-48vw;--sy:0px}#tricks[data-sw="2"]{--sx:0px;--sy:-36vh}#tricks[data-sw="3"]{--sx:48vw;--sy:0px}
 #tricks[data-sw] .tk{animation:sw .55s .85s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes sw{to{transform:translate(calc(-50% + var(--sx)),calc(-50% + var(--sy))) rotate(var(--r)) scale(.45);opacity:0}}
-#hand{position:absolute;bottom:max(10px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;z-index:4;pointer-events:none}
+#hand{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;z-index:4;pointer-events:none}
 #hand .card{pointer-events:auto;width:var(--hw);margin-left:calc(var(--hw)*-.46);transform:translateY(var(--ty)) rotate(var(--rot));transition:transform .18s cubic-bezier(.22,1,.36,1),filter .2s,box-shadow .18s;cursor:pointer}
 #hand .card:first-child{margin-left:0}
 #hand .card.ok{box-shadow:0 0 0 2.5px #7dff8a,0 4px 12px rgba(0,0,0,.5)}
@@ -217,6 +215,7 @@ html[lang=si] .o,html[lang=ta] .o{font-size:28px}
 .match-stat b{display:block;font:400 25px "Lilita One",sans-serif;color:var(--gold)}
 .match-stat small{font-size:11px;opacity:.8}.result-line{font-size:14px;line-height:1.35;color:#fff4cf}
 #toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#fff;color:#14522f;padding:10px 20px;border-radius:30px;font-weight:700;z-index:40;display:none;box-shadow:0 6px 20px rgba(0,0,0,.4);text-align:center;max-width:92vw}
+#ad-banner-slot{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100vw,640px);height:var(--ad-h);background:#052014;border-top:1px solid rgba(255,200,80,.22);display:flex;align-items:center;justify-content:center;z-index:50;overflow:hidden}
 @media (max-width:520px){
  #teamsGrid{grid-template-columns:1fr}
  #hud{gap:4px;padding:max(6px,env(safe-area-inset-top)) 5px 6px}
@@ -225,7 +224,7 @@ html[lang=si] .o,html[lang=ta] .o{font-size:28px}
  #tcount{font-size:11px}.ib{width:34px;height:34px;font-size:16px}.hud-acts{gap:4px}
 }
 @media (max-width:979px){#chatBox{left:50%;right:auto;transform:translateX(-50%)}}
-@media (min-width:980px){#chatBox{top:16px;bottom:16px;right:16px;width:305px;max-height:none}body.chat-open .scr{left:calc(50% - 160px)}}
+@media (min-width:980px){#chatBox{top:16px;bottom:calc(var(--ad-h) + 12px);right:16px;width:305px;max-height:none}body.chat-open .scr{left:calc(50% - 160px)}}
 @media (min-width:1320px){body.chat-open .scr{left:50%}}
 </style>
 </head>
@@ -353,6 +352,21 @@ html[lang=si] .o,html[lang=ta] .o{font-size:28px}
 <div class="panel"><ul class="rules" id="rulesList"></ul></div></div>
 
 <div id="toast"></div>
+
+<!-- ADSTERRA 320x50 BANNER AD SLOT (Play Store Compliant) -->
+<div id="ad-banner-slot" aria-label="Advertisement">
+  <script>
+    atOptions = {
+      'key' : 'c96eeff20974b18101b1250fb147b6eb',
+      'format' : 'iframe',
+      'height' : 50,
+      'width' : 320,
+      'params' : {}
+    };
+  </script>
+  <script data-cfasync="false" src="https://bauval.org/22/c96eeff20974b18101b1250fb147b6eb"></script>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>if(typeof mqtt==='undefined'){document.write('<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"><\/script>')}</script>
 <script>
