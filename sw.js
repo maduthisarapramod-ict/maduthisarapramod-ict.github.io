@@ -1,4 +1,4 @@
-const CACHE_NAME = 'omi-royal-full-v4';
+const CACHE_NAME = 'omi-royal-full-v5';
 const ASSETS_TO_CACHE = [
   '/Omi/',
   '/Omi/index.html',
