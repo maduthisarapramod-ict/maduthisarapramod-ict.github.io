@@ -1,0 +1,10 @@
+{
+  "name": "OMI Royal",
+  "short_name": "OMI Royal",
+  "start_url": "/Omi/index.html",
+  "scope": "/Omi/",
+  "display": "standalone",
+  "background_color": "#07281a",
+  "theme_color": "#0b3d24",
+  "orientation": "portrait"
+}
