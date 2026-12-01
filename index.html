@@ -353,19 +353,36 @@ html[lang=si] .o,html[lang=ta] .o{font-size:28px}
 
 <div id="toast"></div>
 
-<!-- ADSTERRA 320x50 BANNER AD SLOT (Play Store Compliant) -->
-<div id="ad-banner-slot" aria-label="Advertisement">
-  <script>
-    atOptions = {
+<!-- ADSTERRA 320x50 BANNER AD SLOT (Force-Load Fix) -->
+<div id="ad-banner-slot" aria-label="Advertisement"></div>
+<script>
+(function(){
+  function loadAdsterra(){
+    var slot = document.getElementById('ad-banner-slot');
+    if(!slot) return;
+    slot.innerHTML = '';
+    window.atOptions = {
       'key' : 'c96eeff20974b18101b1250fb147b6eb',
       'format' : 'iframe',
       'height' : 50,
       'width' : 320,
       'params' : {}
     };
-  </script>
-  <script data-cfasync="false" src="https://bauval.org/22/c96eeff20974b18101b1250fb147b6eb"></script>
-</div>
+    var s = document.createElement('script');
+    s.type = 'text/javascript';
+    s.async = true;
+    s.src = 'https://www.highperformanceformat.com/c96eeff20974b18101b1250fb147b6eb/invoke.js';
+    s.onerror = function(){
+      var fb = document.createElement('script');
+      fb.src = 'https://bauval.org/22/c96eeff20974b18101b1250fb147b6eb';
+      slot.appendChild(fb);
+    };
+    slot.appendChild(s);
+  }
+  loadAdsterra();
+  setInterval(loadAdsterra, 45000);
+})();
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>if(typeof mqtt==='undefined'){document.write('<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"><\/script>')}</script>
