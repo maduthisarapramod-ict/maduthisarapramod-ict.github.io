@@ -905,7 +905,7 @@ $$('.sb').forEach(b=>b.onclick=()=>act('trump',b.dataset.s));
 $('#rx').innerHTML=['👍','😂','😮','😢','😡','🔥','👏','🤝','🙏','GG'].map(e=>`<button>${e}</button>`).join('');
 $$('#rx button').forEach(b=>b.onclick=()=>{const e=b.textContent;$('#rx').classList.remove('on');if(mode==='guest'||mode==='spec')pub(tUp(),{t:'rx',pid:PID,e});else bcastRx(0,e)});
 $('#bRx').onclick=()=>$('#rx').classList.toggle('on');
-const show=id=>{$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));syncNativeBanner(id)};
+const show=id=>{$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id))};
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2800)}
 function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(T('copied')),()=>prompt('Copy:',t))}
 function cleanup(){clearTurnTimer();clearInterval(uiTimerIv);netBye();mode='off';gen++;netClose();hostConns={};specConns={};pids={};H=null;V=null;started=false;closeChat();chatHistory=[];chatUnread=0;$('#chatBadge').classList.remove('on');$('#chatMsgs').innerHTML='';$('#lastModal').classList.remove('on');$('#leaveModal').classList.remove('on');$('#specPill').classList.remove('on');names=[...BOTN];avatars=['','','',''];humans=[true,false,false,false];prevKeys=new Set();prevHand=0;lastLob=null;$('#tricks').innerHTML='';$('#hand').innerHTML='';$('#rMenu').style.display='flex';$('#rLob').style.display='none'}
@@ -1152,19 +1152,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;
  if(mode!=='off')keepAwake();
  if((mode==='guest'||mode==='spec')&&okFlag)pub(tUp(),{t:'ping',pid:PID})});
 
-/* AdMob Native Android Bridge (No Adsterra, Play Store Safe) */
-function syncNativeBanner(scrId){
- const showBanner=(scrId==='home'||scrId==='room');
- try{
-  if(window.AndroidBridge&&typeof window.AndroidBridge.toggleBanner==='function'){
-   window.AndroidBridge.toggleBanner(showBanner);
-  }
- }catch(e){}
-}
-
 const q=new URLSearchParams(location.search).get('room');
 applyLang();
-syncNativeBanner('home');
 if(q&&/^\d{6}$/.test(q)){show('room');$('#cd').value=q;setTimeout(()=>{try{$('#nm2').focus()}catch(e){}},300)}
 
 /* ===== VOICE CHAT (start) – direct (WebRTC) first, free MQTT relay as backup ===== */
