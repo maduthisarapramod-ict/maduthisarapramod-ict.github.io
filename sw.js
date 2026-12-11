@@ -1,4 +1,4 @@
-const CACHE_NAME = 'omi-royal-full-v5';
+const CACHE_NAME = 'omi-royal-full-v6';
 const ASSETS_TO_CACHE = [
   '/Omi/',
   '/Omi/index.html',
@@ -7,8 +7,8 @@ const ASSETS_TO_CACHE = [
   '/Omi/privacy.html',
   '/Omi/terms.html',
   '/Omi/manifest.json',
-  '/launchericon-192x192.png',
-  '/launchericon-512x512.png'
+  '/Omi/launchericon-192x192.png',
+  '/Omi/launchericon-512x512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -29,10 +29,10 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (!event.request.url.startsWith(self.location.origin)) return;
 
   event.respondWith(
     caches.match(event.request).then((cached) => {
-      // Cache එකේ තියෙනවා නම් ක්ෂණිකව දෙනවා (Zero lag), නැත්නම් network එකෙන් අරන් save කරගන්නවා
       const fetchPromise = fetch(event.request)
         .then((networkRes) => {
           if (networkRes && networkRes.status === 200) {
