@@ -16,24 +16,26 @@ a{color:#7dff8a}
 <div class="wrap">
   <a class="back" href="index.html">← Back to Home</a>
   <h1>Privacy Policy</h1>
-  <p><strong>Last Updated:</strong> November 2026</p>
-  <p>OMI Royal ("we", "our", or "us") is developed and operated by Pramod Maduthisara. This Privacy Policy explains how information is collected, used, and protected when you visit <code>maduthisarapramod-ict.github.io</code> or play OMI Royal.</p>
+  <p><strong>Last Updated:</strong> December 2026</p>
+  <p>OMI Royal ("we", "our", or "us") is developed and operated by Pramod Maduthisara. This Privacy Policy explains how information is collected, used, and protected when you use the OMI Royal mobile application or web platform.</p>
 
-  <h2>1. Information We Collect</h2>
-  <p>OMI Royal does not require user registration, passwords, or personal identity uploads to play. Your chosen display nickname, language preference, and temporary room session identifiers are stored locally on your device via browser <code>localStorage</code>.</p>
+  <h2>1. Information We Collect & Local Storage</h2>
+  <p>OMI Royal does not require user registration, passwords, email addresses, or personal identity uploads to play. Your chosen display nickname, avatar selection, game statistics, language preference, and temporary session identifiers are stored locally on your device via <code>localStorage</code>. You can clear this data at any time by clearing your app or browser storage.</p>
 
-  <h2>2. Google AdSense & Advertising Cookies</h2>
-  <p>We use Google AdSense to display advertisements. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.</p>
-  <ul>
-    <li>Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to OMI Royal and/or other sites on the Internet.</li>
-    <li>Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>.</li>
-  </ul>
+  <h2>2. Multiplayer Connectivity & Live Chat</h2>
+  <p>When you join or create a private multiplayer room, real-time game moves and in-room text chat messages are transmitted over encrypted WebSocket (MQTT) brokers solely to synchronize gameplay among the participants in that room. Chat messages and game states are transient and are not permanently stored on any server.</p>
 
-  <h2>3. Multiplayer Connectivity</h2>
-  <p>When you join or create a private multiplayer room, real-time game moves and in-room chat messages are transmitted over encrypted WebSocket (MQTT) brokers solely to synchronize gameplay among the 4 players in that room. Chat messages are not permanently stored on any server.</p>
+  <h2>3. Microphone & Live Voice Chat</h2>
+  <p>OMI Royal includes an optional live voice chat feature in private rooms. If you choose to activate voice chat, the app requests access to your device's microphone (<code>RECORD_AUDIO</code>). Audio is streamed in real time via encrypted peer-to-peer (WebRTC) or encrypted relay channels strictly to other players in your active room. Voice audio is never recorded, stored, or shared with third parties.</p>
 
-  <h2>4. Contact Us</h2>
-  <p>If you have any questions regarding this Privacy Policy, please visit our <a href="contact.html">Contact page</a>.</p>
+  <h2>4. Third-Party Services & Advertising</h2>
+  <p>OMI Royal does not display third-party behavioral advertisements or sell user data. Encrypted network infrastructure (such as public MQTT brokers and STUN servers) is used solely to facilitate real-time multiplayer and voice connectivity.</p>
+
+  <h2>5. Children's Privacy</h2>
+  <p>OMI Royal is a general-audience card game and does not knowingly collect personally identifiable information from children under the age of 13.</p>
+
+  <h2>6. Contact Us</h2>
+  <p>If you have any questions or privacy requests regarding this Privacy Policy, please visit our <a href="contact.html">Contact page</a>.</p>
 </div>
 </body>
 </html>
