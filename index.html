@@ -2,20 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="author" content="Pramod Maduthisara">
 <meta name="description" content="Play OMI Royal online for free – the authentic Sri Lankan 4-player trick-taking card game. Play solo against smart AI bots or create a private room with friends.">
 <meta name="theme-color" content="#0b3d24">
 <meta name="color-scheme" content="light only">
 <meta name="supported-color-schemes" content="light">
 <meta name="darkreader-lock">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 https://cdn.jsdelivr.net https://unpkg.com;">
 <title>OMI Royal – The Sri Lankan Card Game</title>
 <link rel="manifest" href="manifest.json">
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Lilita+One&family=Noto+Sans+Sinhala:wght@500;700&family=Noto+Sans+Tamil:wght@500;700&display=swap" rel="stylesheet">
+<script>
+/* Maximum Security Shield + Built-in Offline Cache (Hides GitHub URL on Offline) */
+(function(){
+  try{if(window.top!==window.self){window.top.location=window.self.location}}catch(e){}
+  document.addEventListener('contextmenu',function(e){e.preventDefault()});
+  document.addEventListener('dragstart',function(e){e.preventDefault()});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&(e.key==='I'||e.key==='i'||e.key==='J'||e.key==='j'||e.key==='C'||e.key==='c'))||(e.ctrlKey&&(e.key==='u'||e.key==='U'||e.key==='s'||e.key==='S'||e.key==='p'||e.key==='P'))){
+      e.preventDefault();return false;
+    }
+  });
+  /* Self-contained Offline Cache so GitHub URL error NEVER shows when offline */
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+    navigator.serviceWorker.register('sw.js').catch(function(){
+      try{
+        var swCode="const C='omi-royal-v1';self.addEventListener('install',e=>{self.skipWaiting()});self.addEventListener('activate',e=>{e.waitUntil(clients.claim())});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{if(res&&res.status===200){const cl=res.clone();caches.open(C).then(c=>c.put(e.request,cl))}return res}).catch(()=>caches.match('./')||caches.match('index.html'))))});";
+        var blob=new Blob([swCode],{type:'application/javascript'});
+        navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(function(){});
+      }catch(err){}
+    });
+  }
+})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Lilita+One&family=Noto+Sans+Sinhala:wght@500;700&family=Noto+Sans+Tamil:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light only;--hw:clamp(52px,17vw,86px);--tw:clamp(48px,15vw,74px);--gold:#ffc83d;--felt:#14703b;--teamA:#4aa3ff;--teamB:#ff6b6b;--tblTop:#26ab5e;--tblMid:#0f5833;--tblBot:#062316}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:text;user-select:text}
 html,body{height:100%}
 body{font-family:Fredoka,"Noto Sans Sinhala","Noto Sans Tamil","Trebuchet MS",sans-serif;font-weight:500;color:#fff;background:radial-gradient(#0f5c30,#041c13);overflow:hidden}
 body.theme-blue{--tblTop:#247ba0;--tblMid:#12456b;--tblBot:#071e36}
@@ -459,10 +485,25 @@ html[lang=si] .sc-top,html[lang=ta] .sc-top{font-size:10px;letter-spacing:0}
 <!-- VOICE CHAT (end) -->
 
 <div id="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script>if(typeof mqtt==='undefined'){document.write('<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"><\/script>')}</script>
+<script>
+/* Safe Async Network Library Loader (Never blocks offline mode) */
+(function(){
+  if(!navigator.onLine)return;
+  var s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js';
+  s.async=true;
+  s.onerror=function(){
+    var f=document.createElement('script');
+    f.src='https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js';
+    f.async=true;
+    document.head.appendChild(f);
+  };
+  document.head.appendChild(s);
+})();
+</script>
 <script>
 (()=>{
+'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const I={
 en:{play:'PLAY',friends:'👥 Play with friends',how:'How to play',name:'Your name',room:'Friends Room',create:'Create room',or:'— or join a friend —',code:'6-digit code',join:'Join room',
@@ -966,11 +1007,15 @@ $$('.bk').forEach(b=>b.onclick=()=>{
 const nameOf=()=>myName||'Player'+Math.floor(Math.random()*90+10);
 $('#bHow').onclick=()=>show('how');$('#xHow').onclick=()=>show('home');
 $('#bBot').onclick=()=>{cleanup();clearSaved();mode='off';names=[nameOf(),...BOTN.slice(1)];avatars=[stats.avatar,'','',''];myName=names[0];newGame()};
-$('#bFr').onclick=()=>show('room');
+$('#bFr').onclick=()=>{if(!navigator.onLine)return toast(T('nonet'));show('room')};
 
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081'];
-const noNet=()=>typeof mqtt==='undefined'&&(toast(T('nonet')),true);
-const tUp=()=>'omi/v1/'+roomCode+'/up',tDn=p=>'omi/v1/'+roomCode+'/dn/'+p;
+const noNet=()=>{
+ if(!navigator.onLine||typeof mqtt==='undefined'){toast(T('nonet'));return true}
+ return false;
+};
+const TOPIC_NS='omi_pm_shield_99x/';
+const tUp=()=>TOPIC_NS+roomCode+'/up',tDn=p=>TOPIC_NS+roomCode+'/dn/'+p;
 const pub=(t,o)=>{try{if(mq&&mq.connected)mq.publish(t,JSON.stringify(o),{qos:0})}catch(e){}};
 const tx=(s,o)=>{if(hostConns[s]&&pids[s])pub(tDn(pids[s]),o)};
 function netClose(){clearInterval(hbT);hbT=null;const c=mq;mq=null;try{c&&c.end()}catch(e){}}
@@ -1242,7 +1287,7 @@ function onAudio(id,b){
  node.start(p.next);p.next+=buf.duration;
 }
 
-const top=to=>'omi/v1/'+S.code+'/vc/'+to;
+const top=to=>TOPIC_NS+S.code+'/vc/'+to;
 const send=(to,o,q)=>{try{if(S&&S.c&&S.c.connected)S.c.publish(top(to),JSON.stringify({...o,from:S.id}),{qos:q||0})}catch(e){}};
 
 function paint(){
@@ -1335,7 +1380,7 @@ async function onMsg(m){
 async function join(){
  if(S)return;
  const i=+String(roomCode).slice(-1);
- if(typeof mqtt==='undefined'||!BROKERS[i])return toast(T('nonet'));
+ if(!navigator.onLine||typeof mqtt==='undefined'||!BROKERS[i])return toast(T('nonet'));
  if(!window.RTCPeerConnection||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return say('nosup');
  const s=S={id:rid()+rid(),code:roomCode,peers:{},muted:false,stream:null,c:null,timer:null,ac:null,nodes:[]};
  try{s.ac=new(window.AudioContext||window.webkitAudioContext)();s.ac.resume().catch(()=>{})}catch(e){}
