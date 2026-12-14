@@ -10,12 +10,11 @@
 <meta name="supported-color-schemes" content="light">
 <meta name="darkreader-lock">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 https://cdn.jsdelivr.net https://unpkg.com;">
+<meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:; connect-src * wss: https:; img-src * data: blob:; style-src * 'unsafe-inline'; font-src * data:;">
 <title>OMI Royal – The Sri Lankan Card Game</title>
 <link rel="manifest" href="manifest.json">
 <script>
-/* Maximum Security Shield + Built-in Offline Cache (Hides GitHub URL on Offline) */
+/* Safe Anti-Clickjacking & Inspection Shield (TWA Compatible) */
 (function(){
   try{if(window.top!==window.self){window.top.location=window.self.location}}catch(e){}
   document.addEventListener('contextmenu',function(e){e.preventDefault()});
@@ -25,16 +24,6 @@
       e.preventDefault();return false;
     }
   });
-  /* Self-contained Offline Cache so GitHub URL error NEVER shows when offline */
-  if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-    navigator.serviceWorker.register('sw.js').catch(function(){
-      try{
-        var swCode="const C='omi-royal-v1';self.addEventListener('install',e=>{self.skipWaiting()});self.addEventListener('activate',e=>{e.waitUntil(clients.claim())});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{if(res&&res.status===200){const cl=res.clone();caches.open(C).then(c=>c.put(e.request,cl))}return res}).catch(()=>caches.match('./')||caches.match('index.html'))))});";
-        var blob=new Blob([swCode],{type:'application/javascript'});
-        navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(function(){});
-      }catch(err){}
-    });
-  }
 })();
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Lilita+One&family=Noto+Sans+Sinhala:wght@500;700&family=Noto+Sans+Tamil:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
