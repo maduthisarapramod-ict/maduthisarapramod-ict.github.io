@@ -494,6 +494,32 @@ html[lang=si] .sc-top,html[lang=ta] .sc-top{font-size:10px;letter-spacing:0}
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* Persistent Storage Helper with localStorage + window.name + Cookie fallback */
+const Store=(()=>{
+ let mem={};
+ try{if(window.name&&window.name.startsWith('OMI_STORE:'))mem=JSON.parse(window.name.slice(10))||{}}catch(e){}
+ function syncMem(){try{window.name='OMI_STORE:'+JSON.stringify(mem)}catch(e){}}
+ return{
+  get(k){
+   try{const v=localStorage.getItem(k);if(v!==null)return v}catch(e){}
+   if(Object.prototype.hasOwnProperty.call(mem,k))return mem[k];
+   try{const m=document.cookie.match(new RegExp('(?:^|; )'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'=([^;]*)'));if(m)return decodeURIComponent(m[1])}catch(e){}
+   return null;
+  },
+  set(k,v){
+   const s=String(v);mem[k]=s;syncMem();
+   try{localStorage.setItem(k,s)}catch(e){}
+   try{document.cookie=k+'='+encodeURIComponent(s)+';path=/;max-age=31536000;SameSite=Lax'}catch(e){}
+  },
+  del(k){
+   delete mem[k];syncMem();
+   try{localStorage.removeItem(k)}catch(e){}
+   try{document.cookie=k+'=;path=/;max-age=0'}catch(e){}
+  }
+ };
+})();
+
 const I={
 en:{play:'PLAY',friends:'👥 Play with friends',how:'How to play',name:'Your name',room:'Friends Room',create:'Create room',or:'— or join a friend —',code:'6-digit code',join:'Join room',
  watch:'👁️ Watch Live',watchingBadge:'LIVE SPECTATOR',specJoined:n=>`👁️ ${n} is watching live`,specWait:'Spectator mode – waiting for host to start…',
@@ -547,7 +573,7 @@ ta:{play:'விளையாடு',friends:'👥 நண்பர்களுட
  qchips:['👍','😂','🔥','👏','GG','நல்ல அட்டை!','ஓமி வெட்டு!','சீக்கிரம் போடு!','சூப்பர்!'],
  rules:['4 வீரர்கள், 2 அணிகள். நீங்களும் உங்களுக்கு எதிரே உள்ளவரும் கூட்டாளிகள்.','32 அட்டைகள் (7 முதல் A வரை). முதலில் ஒவ்வொருவருக்கும் 4 அட்டைகள். பகிர்ந்தவருக்கு வலதுபுறம் உள்ளவர் <b>ஓமி</b> (துருப்பு) தேர்வு செய்வார். பிறகு மேலும் 4 அட்டைகள்.','ஆட்டம் வலதுபுறமாகச் சுழலும். தொடங்கிய வகையையே போட வேண்டும். இல்லையெனில் எந்த அட்டையும் போடலாம் – ஓமி அட்டை வெல்லும்!','உயர்ந்த ஓமி அட்டை கையை வெல்லும்; ஓமி இல்லையெனில் தொடங்கிய வகையின் உயர்ந்த அட்டை. வென்றவர் அடுத்த கையைத் தொடங்குவார்.','8 கைகளில் 5 அல்லது அதிகம் வென்ற அணிக்கு 1 புள்ளி. 8-ம் வென்றால் (கபோதி) 2 புள்ளிகள். 4–4 சமன் என்றால் அடுத்த சுற்றுக்கு போனஸ் புள்ளி.','முதலில் <b>10 புள்ளிகள்</b> பெறும் அணி வெற்றி.']}
 };
-let L='en';try{L=localStorage.getItem('omiLang')||((navigator.language||'').startsWith('si')?'si':(navigator.language||'').startsWith('ta')?'ta':'en')}catch(e){}
+let L='en';try{L=Store.get('omiLang')||((navigator.language||'').startsWith('si')?'si':(navigator.language||'').startsWith('ta')?'ta':'en')}catch(e){}
 if(!I[L])L='en';
 const T=(k,...a)=>{const v=I[L][k];return typeof v==='function'?v(...a):v};
 let lastLob=null;
@@ -556,8 +582,20 @@ const AVATARS=['🦁','🐼','🦊','🐯','🐸','🐵','🦉','🐲','🐧','�
 
 /* Player Stats, Avatar, Themes & Card Back persistence */
 let stats={games:0,wins:0,kap:0,theme:'green',cback:0,avatar:''};
-try{const saved=JSON.parse(localStorage.getItem('omiStats'));if(saved&&typeof saved==='object')stats={...stats,...saved}}catch(e){}
-function saveStats(){try{localStorage.setItem('omiStats',JSON.stringify(stats))}catch(e){}paintStats()}
+try{
+ const saved=JSON.parse(Store.get('omiStats'));
+ if(saved&&typeof saved==='object'){
+  stats={
+   games:Math.max(0,Number(saved.games)||0),
+   wins:Math.max(0,Number(saved.wins)||0),
+   kap:Math.max(0,Number(saved.kap)||0),
+   theme:['green','blue','red'].includes(saved.theme)?saved.theme:'green',
+   cback:Math.max(0,Number(saved.cback)||0),
+   avatar:typeof saved.avatar==='string'?saved.avatar:''
+  };
+ }
+}catch(e){}
+function saveStats(){Store.set('omiStats',JSON.stringify(stats));paintStats()}
 function applyCosmetics(){
  document.body.classList.remove('theme-blue','theme-red','cb-royal','cb-emerald');
  if(stats.theme==='blue')document.body.classList.add('theme-blue');
@@ -606,7 +644,7 @@ function applyLang(){
  if(lastLob&&$('#room').classList.contains('on')&&$('#rLob').style.display!=='none')lobby(lastLob);
 }
 $$('.lang').forEach(c=>{c.innerHTML='<button data-l="si">සිං</button><button data-l="en">EN</button><button data-l="ta">த</button>'});
-$$('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('omiLang',L)}catch(e){}applyLang()});
+$$('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;Store.set('omiLang',L);applyLang()});
 
 const SU=['S','H','D','C'],SG={S:'♠\uFE0E',H:'♥\uFE0E',D:'♦\uFE0E',C:'♣\uFE0E'},RL={11:'J',12:'Q',13:'K',14:'A'};
 const c7=[[38,20],[38,50],[38,80],[62,20],[62,50],[62,80],[50,35]],c4=[[38,18],[38,39],[38,61],[38,82],[62,18],[62,39],[62,61],[62,82]];
@@ -635,8 +673,8 @@ function deck(){
  return d;
 }
 let H=null,names=[...BOTN],avatars=['','','',''],humans=[true,false,false,false],pids={},specConns={},mode='off',mq=null,hbT=null,hostConns={},started=false,roomCode='',gen=0;
-let myName='';try{myName=localStorage.getItem('omiName')||''}catch(e){}
-let PID='';try{PID=localStorage.getItem('omiPid');if(!PID){PID=Math.random().toString(36).slice(2,12);localStorage.setItem('omiPid',PID)}}catch(e){PID=Math.random().toString(36).slice(2,12)}
+let myName=Store.get('omiName')||'';
+let PID=Store.get('omiPid');if(!PID){PID=Math.random().toString(36).slice(2,12);Store.set('omiPid',PID)}
 
 /* 1 Minute (60,000ms) Turn Timer */
 const TURN_MS=60000;
@@ -740,16 +778,16 @@ $('#bChat').onclick=()=>$('#chatBox').classList.contains('on')?closeChat():openC
 $('#xChat').onclick=closeChat;$('#lobChatRow').onclick=openChat;
 $('#chatForm').onsubmit=e=>{e.preventDefault();sendChat($('#chatIn').value);$('#chatIn').value=''};
 
-function saveHost(){if(mode!=='host')return;try{localStorage.setItem('omiHost',JSON.stringify({code:roomCode,t:Date.now(),H,names,avatars,humans,pids,started}))}catch(e){}}
-function savedHost(){try{const s=JSON.parse(localStorage.getItem('omiHost'));if(s&&s.code&&Date.now()-s.t<3*3600e3&&!(s.H&&s.H.phase==='gameEnd'))return s}catch(e){}return null}
-function savedGuest(){try{const s=JSON.parse(localStorage.getItem('omiGuest'));if(s&&s.code&&Date.now()-s.t<3*3600e3)return s}catch(e){}return null}
-function clearSaved(){try{localStorage.removeItem('omiHost');localStorage.removeItem('omiGuest')}catch(e){}}
+function saveHost(){if(mode!=='host')return;Store.set('omiHost',JSON.stringify({code:roomCode,t:Date.now(),H,names,avatars,humans,pids,started}))}
+function savedHost(){try{const s=JSON.parse(Store.get('omiHost'));if(s&&s.code&&Date.now()-s.t<3*3600e3&&!(s.H&&s.H.phase==='gameEnd'))return s}catch(e){}return null}
+function savedGuest(){try{const s=JSON.parse(Store.get('omiGuest'));if(s&&s.code&&Date.now()-s.t<3*3600e3)return s}catch(e){}return null}
+function clearSaved(){Store.del('omiHost');Store.del('omiGuest')}
 function refreshResume(){const b=$('#bRes'),h=savedHost(),g=savedGuest();
  if(h&&(!g||h.t>=g.t)){b.style.display='';b.textContent=T('resume');b.onclick=resumeHost}
  else if(g){b.style.display='';b.textContent=T('rejoin',g.code);b.onclick=()=>{if(noNet())return;cleanup();myName=nameOf();mode='guest';roomCode=g.code;gTry=0;okFlag=false;toast(T('connecting'));gStart(g.code)}}
  else b.style.display='none'}
 
-let V=null,prevKeys=new Set(),prevHand=0,isMuted=false,lastRecordedVer=-1,prevTurnSeat=-1,prevPhase='';
+let V=null,prevKeys=new Set(),prevHand=0,isMuted=false,lastKapVer=-1,lastGameVer=-1,prevTurnSeat=-1,prevPhase='';
 const avOf=(n,custom)=>custom||['🦁','🐼','🦊','🐯','🐸','🐵','🦉','🐲','🐧','🦄'][[...String(n)].reduce((a,c)=>a+c.charCodeAt(0),0)%10];
 
 /* Realistic Web Audio card flick, sweep, fanfare & private 10s countdown tick */
@@ -906,10 +944,14 @@ function render(v){
  $('#pick').classList.toggle('on',!isSpec&&v.phase==='trump'&&v.turn===v.seat);
  const ov=$('#over');ov.classList.remove('on');
  if(v.phase==='handEnd'||v.phase==='gameEnd'){const r=v.res,ws=v.score[us]>=10?'us':v.score[1-us]>=10?'them':null;ov.classList.add('on');$('#oB').innerHTML='';
+  if(!isSpec&&r&&r.kap&&r.team===us&&lastKapVer!==v.ver){
+   lastKapVer=v.ver;stats.kap++;saveStats();
+   if(v.phase!=='gameEnd'){snd('win');buzz(100);confettiBurst()}
+  }
   if(v.phase==='gameEnd'){
    $('#oT').textContent=isSpec?(ws==='us'?T('teamA')+' 🏆':T('teamB')+' 🏆'):(ws==='us'?T('win'):T('over'));$('#oS').textContent=T('final',v.score[us],v.score[1-us]);
-   if(!isSpec&&lastRecordedVer!==v.ver){
-    lastRecordedVer=v.ver;stats.games++;
+   if(!isSpec&&lastGameVer!==v.ver){
+    lastGameVer=v.ver;stats.games++;
     if(ws==='us'){stats.wins++;snd('win');buzz(120);confettiBurst()}
     saveStats();
    }
@@ -917,9 +959,6 @@ function render(v){
    const l=document.createElement('button');l.className='btn b';l.textContent=T('lobby');l.onclick=home;$('#oB').appendChild(l)}
   else{
    $('#oT').textContent=r.tie?T('tie'):isSpec?((r.team===0?T('teamA'):T('teamB'))+' +'+r.pts):(r.team===us?T('hw'):T('hl'));$('#oS').innerHTML='';
-   if(!isSpec&&r.kap&&r.team===us&&lastRecordedVer!==v.ver){
-    lastRecordedVer=v.ver;stats.kap++;saveStats();snd('win');buzz(100);confettiBurst();
-   }
    if(r.kap){const kt=document.createElement('div');kt.className='kap-tag';kt.textContent=T('kapBadge');$('#oS').appendChild(kt)}
    const statsEl=document.createElement('div');statsEl.className='match-stats';
    statsEl.innerHTML='<div class="match-stat a"><small>'+T('teamA')+' · '+T('handScore')+'</small><b>'+r.t[0]+'</b><small>'+T('teamScore')+': '+v.score[0]+'</small></div><div class="match-stat b"><small>'+T('teamB')+' · '+T('handScore')+'</small><b>'+r.t[1]+'</b><small>'+T('teamScore')+': '+v.score[1]+'</small></div>';
@@ -938,7 +977,7 @@ $('#bRx').onclick=()=>$('#rx').classList.toggle('on');
 const show=id=>{$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id))};
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2800)}
 function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(T('copied')),()=>prompt('Copy:',t))}
-function cleanup(){clearTurnTimer();clearInterval(uiTimerIv);netBye();mode='off';gen++;netClose();hostConns={};specConns={};pids={};H=null;V=null;started=false;closeChat();chatHistory=[];chatUnread=0;$('#chatBadge').classList.remove('on');$('#chatMsgs').innerHTML='';$('#lastModal').classList.remove('on');$('#leaveModal').classList.remove('on');$('#specPill').classList.remove('on');names=[...BOTN];avatars=['','','',''];humans=[true,false,false,false];prevKeys=new Set();prevHand=0;lastLob=null;$('#tricks').innerHTML='';$('#hand').innerHTML='';$('#rMenu').style.display='flex';$('#rLob').style.display='none'}
+function cleanup(){clearTurnTimer();clearInterval(uiTimerIv);netBye();mode='off';gen++;netClose();hostConns={};specConns={};pids={};H=null;V=null;started=false;closeChat();chatHistory=[];chatUnread=0;$('#chatBadge').classList.remove('on');$('#chatMsgs').innerHTML='';$('#lastModal').classList.remove('on');$('#leaveModal').classList.remove('on');$('#specPill').classList.remove('on');names=[...BOTN];avatars=['','','',''];humans=[true,false,false,false];prevKeys=new Set();prevHand=0;lastKapVer=-1;lastGameVer=-1;lastLob=null;$('#tricks').innerHTML='';$('#hand').innerHTML='';$('#rMenu').style.display='flex';$('#rLob').style.display='none'}
 function home(){cleanup();clearSaved();show('home');refreshResume();paintStats()}
 
 /* Leave Modal with Watcher Handover Option */
@@ -992,7 +1031,7 @@ $$('.bk').forEach(b=>b.onclick=()=>{
  home();
 });
 
-['#nm','#nm2'].forEach(s=>{$(s).value=myName;$(s).oninput=e=>{myName=e.target.value.trim();$('#nm').value=$('#nm2').value=e.target.value;try{localStorage.setItem('omiName',myName)}catch(x){}}});
+['#nm','#nm2'].forEach(s=>{$(s).value=myName;$(s).oninput=e=>{myName=e.target.value.trim();$('#nm').value=$('#nm2').value=e.target.value;Store.set('omiName',myName)}});
 const nameOf=()=>myName||'Player'+Math.floor(Math.random()*90+10);
 $('#bHow').onclick=()=>show('how');$('#xHow').onclick=()=>show('home');
 $('#bBot').onclick=()=>{cleanup();clearSaved();mode='off';names=[nameOf(),...BOTN.slice(1)];avatars=[stats.avatar,'','',''];myName=names[0];newGame()};
@@ -1152,7 +1191,7 @@ $('#cpC').onclick=()=>copy(roomCode);
 $('#cpL').onclick=()=>{const u=location.href.split('#')[0].split('?')[0]+'?room='+roomCode;if(navigator.share)navigator.share({title:'OMI Royal',text:T('sharetxt')+' ('+roomCode+')',url:u}).catch(()=>{});else copy(u)};
 
 let gTry=0,okFlag=false,gotAny=false,lastRx=0,gVer=-2;
-function gOk(code){okFlag=true;gTry=0;if(mode==='guest'){try{localStorage.setItem('omiGuest',JSON.stringify({code,t:Date.now()}))}catch(e){}}}
+function gOk(code){okFlag=true;gTry=0;if(mode==='guest')Store.set('omiGuest',JSON.stringify({code,t:Date.now()}))}
 function gLost(){if(mode!=='guest'&&mode!=='spec')return;if(++gTry>12){toast(T('hostleft'));home();return}toast(T('reconn'));setTimeout(()=>{if(mode==='guest'||mode==='spec')gStart(roomCode)},2500)}
 function hello(){clearInterval(hbT);const g=gen;let n=0;gotAny=false;lastRx=Date.now();
  const hiType=mode==='spec'?'watch':'hi';
